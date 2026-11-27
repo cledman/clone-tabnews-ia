@@ -32,7 +32,8 @@ export default function UnderConstruction({ totalContents }) {
       <div className="card">
         <div className="badge">🚧 Em Construção</div>
         <p className="quote">
-          &quot;Estamos neste exato momento reconstruindo o TabNews, um lugar na internet  para quem trabaha com tecnologiae precisa consumir conteúdo com valor concreto.&quot;
+          &quot;Estamos neste exato momento reconstruindo o TabNews, um lugar na internet para quem
+          trabaha com tecnologiae precisa consumir conteúdo com valor concreto.&quot;
         </p>
 
         {totalContents !== null && (
