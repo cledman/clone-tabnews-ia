@@ -1,16 +1,19 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 
 const Confetti = dynamic(() => import('react-confetti'), { ssr: false });
 
+const subscribeToNothing = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export default function UnderConstruction({ totalContents }) {
   const [windowDimension, setWindowDimension] = useState({ width: 1200, height: 800 });
-  const [isClient, setIsClient] = useState(false);
+  const isClient = useSyncExternalStore(subscribeToNothing, getClientSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    setIsClient(true);
     const updateDimension = () => {
       setWindowDimension({ width: window.innerWidth, height: window.innerHeight });
     };
