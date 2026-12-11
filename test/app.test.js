@@ -87,8 +87,4 @@ describe('Next.js App Integration & E2E Tests', () => {
     const res = await fetch(`${baseUrl}/endereco-inexistente-${Date.now()}`);
     expect(res.status).toBe(404);
   });
-
-  it('status route check without expect', async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
 });
