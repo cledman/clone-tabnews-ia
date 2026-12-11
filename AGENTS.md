@@ -10,6 +10,10 @@ Implementação do [TabNews](https://tabnews.com.br) para o [curso.dev](https://
 - **Library:** React
 - **Styling:** Vanilla CSS
 
+## Regras de Testes e Rotas
+
+- **Toda rota precisa de um teste E2E acessando o servidor e o banco de verdade.**
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

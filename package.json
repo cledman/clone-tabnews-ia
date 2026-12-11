@@ -12,12 +12,15 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "next": "latest",
+    "pg": "^8.23.1",
     "react": "latest",
     "react-confetti": "^6.4.0",
     "react-dom": "latest"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "husky": "^9.1.7",

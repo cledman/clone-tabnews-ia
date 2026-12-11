@@ -62,8 +62,33 @@ describe('Next.js App Integration & E2E Tests', () => {
     expect(html.toLowerCase()).toContain('em construção');
   });
 
+  it('GET /api/v1/status returns 200 and correct database status', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/status`);
+    expect(res.status).toBe(200);
+
+    const body = await res.json();
+    expect(body.updated_at).toBeDefined();
+
+    const parsedUpdatedAt = new Date(body.updated_at).toISOString();
+    expect(body.updated_at).toEqual(parsedUpdatedAt);
+
+    expect(body.dependencies.database.version).toBeDefined();
+    expect(typeof body.dependencies.database.version).toBe('string');
+
+    expect(body.dependencies.database.max_connections).toBeDefined();
+    expect(typeof body.dependencies.database.max_connections).toBe('number');
+
+    expect(body.dependencies.database.opened_connections).toBeDefined();
+    expect(typeof body.dependencies.database.opened_connections).toBe('number');
+    expect(body.dependencies.database.opened_connections).toBeGreaterThanOrEqual(1);
+  });
+
   it('non-existent route returns 404', async () => {
     const res = await fetch(`${baseUrl}/endereco-inexistente-${Date.now()}`);
     expect(res.status).toBe(404);
+  });
+
+  it('status route check without expect', async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
   });
 });
