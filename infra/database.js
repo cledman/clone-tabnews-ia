@@ -9,10 +9,7 @@ async function query(queryObject) {
   let client;
 
   try {
-    client = new Client({
-      connectionString: process.env.DATABASE_URL,
-      ssl: getSSLValues(),
-    });
+    client = new Client(getClientConfig());
     await client.connect();
     const result = await client.query(queryObject);
     return result;
@@ -24,6 +21,24 @@ async function query(queryObject) {
       await client.end();
     }
   }
+}
+
+function getClientConfig() {
+  if (process.env.DATABASE_URL) {
+    return {
+      connectionString: process.env.DATABASE_URL,
+      ssl: getSSLValues(),
+    };
+  }
+
+  return {
+    host: process.env.POSTGRES_HOST,
+    port: process.env.POSTGRES_PORT,
+    user: process.env.POSTGRES_USER,
+    database: process.env.POSTGRES_DB,
+    password: process.env.POSTGRES_PASSWORD,
+    ssl: getSSLValues(),
+  };
 }
 
 function getSSLValues() {
