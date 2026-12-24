@@ -14,6 +14,15 @@ Implementação do [TabNews](https://tabnews.com.br) para o [curso.dev](https://
 
 - **Toda rota precisa de um teste E2E acessando o servidor e o banco de verdade.**
 
+## GitHub Flow
+
+- Todo desenvolvimento deve seguir o **GitHub Flow**:
+  1. Sempre partir de uma branch `main` atualizada (`git pull origin main`).
+  2. Criar uma branch dedicada para a funcionalidade/correção.
+  3. Fazer commits claros e descritivos.
+  4. Abrir um Pull Request (PR) para a `main`.
+  5. Após o merge do PR, apagar a branch local e remota.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
